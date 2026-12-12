@@ -452,7 +452,6 @@
       font-weight: 900;
     }
 
-    /* ================= ULTRA-POLISHED ORB SHOP UI ================= */
     .section-panel {
       background:
         radial-gradient(circle at 8% 0%, rgba(0, 229, 255, 0.14), transparent 44%),
@@ -583,7 +582,6 @@
     .buy-btn:active:not(:disabled) { transform: scale(0.97); }
     .buy-btn:disabled { opacity: 0.42; cursor: not-allowed; box-shadow: none; }
 
-    /* ================= ULTRA-UPGRADED TRADER SECTION UI ================= */
     #traderSection {
       background:
         radial-gradient(circle at 10% 0%, rgba(0, 245, 212, 0.14), transparent 42%),
@@ -956,7 +954,6 @@
       animation: freshFadeIn 0.18s var(--ease-fresh) both;
     }
 
-    /* ================= HOME GACHA & DEX ================= */
     .summon-stage {
       background: var(--bg-panel);
       border: 1px solid var(--border);
@@ -1453,7 +1450,6 @@
     .dex-row1 { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--muted); font-weight: 700; }
     .dex-name { font-size: 0.88rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
 
-    /* ================= INSTANT ZERO-DELAY MODALS ================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1553,7 +1549,6 @@
       border-color: rgba(148, 163, 184, 0.4);
     }
 
-    /* Inventory UI */
     .inv-token-box {
       background: linear-gradient(135deg, rgba(250, 204, 21, 0.16), rgba(245, 158, 11, 0.06));
       border: 1px solid rgba(250, 204, 21, 0.45);
@@ -1680,7 +1675,6 @@
       text-overflow: ellipsis;
     }
 
-    /* Achievements UI */
     .ach-summary-banner {
       background: linear-gradient(135deg, rgba(34, 197, 94, 0.16), rgba(59, 130, 246, 0.14));
       border: 1px solid rgba(34, 197, 94, 0.38);
@@ -1828,7 +1822,6 @@
       <button class="nav-card-btn" id="openAchBtn">🏆 Achievements <span class="badge-count" id="achBadge">0</span></button>
     </nav>
 
-    <!-- DEDICATED ORB SHOP SECTION -->
     <section class="section-panel" id="shopSection" style="display:none;">
       <div class="section-top-bar">
         <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
@@ -1845,7 +1838,6 @@
       <div id="shopItemDetailView" style="display:none;"></div>
     </section>
 
-    <!-- DEDICATED TRADER SECTION -->
     <section class="section-panel" id="traderSection" style="display:none;">
       <div class="section-top-bar">
         <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
@@ -1932,7 +1924,6 @@
         </div>
 
         <div class="trade-sides">
-          <!-- YOUR SIDE -->
           <div class="trade-side-box">
             <div style="display:flex; justify-content:space-between; align-items:center;">
               <strong style="font-size:0.92rem; color:#93c5fd;">Your Offer (<span id="myDisplayNameLabel">Player</span>)</strong>
@@ -1954,7 +1945,6 @@
             <div class="trade-picker-grid" id="myOwnedPicker"></div>
           </div>
 
-          <!-- PARTNER / INCOMING VERIFIED SIDE -->
           <div class="trade-side-box partner-side">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
               <strong style="font-size:0.92rem; color:#fde68a;">Partner Offer (<span id="partnerDisplayNameLabel">Waiting for Partner</span>)</strong>
@@ -2006,7 +1996,6 @@
       </div>
     </section>
 
-    <!-- MAIN GACHA & DEX VIEW -->
     <div id="gachaHomeView" style="display:flex; flex-direction:column; gap:18px;">
       <section class="summon-stage" id="summonStage">
         <div class="stage-header">
@@ -2095,7 +2084,6 @@
     </div>
   </main>
 
-  <!-- INVENTORY MODAL -->
   <div class="modal-backdrop" id="invModal">
     <div class="modal-box" style="max-width:740px;">
       <div class="modal-head">
@@ -2133,7 +2121,6 @@
     </div>
   </div>
 
-  <!-- ACHIEVEMENTS MODAL -->
   <div class="modal-backdrop" id="achModal">
     <div class="modal-box" style="max-width:560px;">
       <div class="modal-head">
@@ -2147,7 +2134,6 @@
     </div>
   </div>
 
-  <!-- LEVEL INSPECT MODAL -->
   <div class="modal-backdrop" id="inspectModal">
     <div class="modal-box inspect-modal-box" id="inspectBox">
       <div class="inspect-top-bar">
@@ -2185,10 +2171,33 @@
     const STARTER_GRANTED_KEY = "aredl_gacha_starter_granted_v2";
     const CLIENT_ID_KEY = "aredl_gacha_client_id_v1";
 
-    const ORB_SPRITE_SRC = "image_generation_content/15459961638449512081";
+    // Enlace embed/stream admitido como imagen en el proyecto
+    const EMBED_STREAM_IMAGE_URL = "https://ezfiles.net/api/share/4fcaa2b55ff2682ed7899c29266bb61a/stream";
+    const ORB_SPRITE_SRC = EMBED_STREAM_IMAGE_URL;
+
+    function isEmbedMediaUrl(rawUrl) {
+      if (!rawUrl || typeof rawUrl !== "string") return false;
+      const trimmed = rawUrl.trim();
+      if (!/^https?:\/\//i.test(trimmed)) return false;
+      return (
+        trimmed === EMBED_STREAM_IMAGE_URL ||
+        /ezfiles\.net\/api\/share\/[^/]+\/stream/i.test(trimmed) ||
+        /\/api\/share\/[^/]+\/stream/i.test(trimmed) ||
+        /\/embed\//i.test(trimmed) ||
+        /\/stream(?:[?#].*)?$/i.test(trimmed) ||
+        /\.(?:png|jpe?g|webp|gif|avif)(?:[?#].*)?$/i.test(trimmed)
+      );
+    }
+
+    function resolveEmbedImageUrl(rawUrl) {
+      if (!rawUrl || typeof rawUrl !== "string") return "";
+      const trimmed = rawUrl.trim();
+      return isEmbedMediaUrl(trimmed) ? trimmed : "";
+    }
 
     function orbImgHtml() {
-      return `<img class="orb-icon" src="${ORB_SPRITE_SRC}" alt="Orbs" />`;
+      const src = resolveEmbedImageUrl(ORB_SPRITE_SRC) || EMBED_STREAM_IMAGE_URL;
+      return `<img class="orb-icon" src="${src}" alt="Orbs" onerror="this.onerror=null;this.src='${EMBED_STREAM_IMAGE_URL}';" />`;
     }
 
     function hydrateOrbIcons() {
@@ -2216,8 +2225,8 @@
     const MAX_TRADE_ITEMS = 10;
     const MAX_PARTICLES = 56;
     const NO_DUP_DURATION_MS = 90000;
-    const TOKEN_INTERVAL_MS = 300000; // 5 minutes
-    const TOKEN_REWARD_AMOUNT = 5; // 5 tokens per cycle
+    const TOKEN_INTERVAL_MS = 300000;
+    const TOKEN_REWARD_AMOUNT = 5;
     const STARTER_TOKENS = 5;
     const ROOM_LIFETIME_MS = 600000;
     const ROOM_WARNING_MS = 30000;
@@ -2342,7 +2351,6 @@
       { id: "first_trade", title: "Deal Maker", desc: "Complete your first demon trade.", reward: 1500, check: p => p.tradesCompleted >= 1 }
     ];
 
-    /* ================= PROFANITY BLOCKER ================= */
     const BLOCKED_BAD_WORDS = [
       "puta", "puto", "putita", "putito", "mierda", "cabron", "cabrona", "pendejo", "pendeja",
       "imbecil", "idiota", "estupido", "estupida", "zorra", "culero", "culera", "culo", "verga",
@@ -2495,7 +2503,6 @@
     let toastTimeout = null;
     let uiDirty = true;
 
-    // Trade state
     let activeRoomId = null;
     let mySelectedOffer = [];
     let mySlotStates = [];
@@ -2503,7 +2510,6 @@
     let myOfferTokens = 0;
     let myAgreed = false;
 
-    // Partner's real synced offer & verified stock (NOT manually faked by local user)
     let partnerClientId = "";
     let partnerDisplayName = "";
     let partnerLastSeen = 0;
@@ -2568,7 +2574,6 @@
       let elapsed = Number(profile.tokenCycleElapsedMs) || 0;
       if (!Number.isFinite(elapsed) || elapsed < 0) elapsed = 0;
 
-      // Si ya hay tokens pendientes por reclamar, el temporizador se pausa en 00:00 (TOKEN_INTERVAL_MS)
       if (isTimerPausedAwaitingClaim()) {
         return TOKEN_INTERVAL_MS;
       }
@@ -2595,7 +2600,6 @@
       }
 
       if (elapsedInCycle >= TOKEN_INTERVAL_MS) {
-        // Se pausa exactamente al llegar a 00:00 hasta que el usuario reclame los tokens
         profile.tokenCycleElapsedMs = TOKEN_INTERVAL_MS;
         profile.pendingClaimTokens = (Number(profile.pendingClaimTokens) || 0) + TOKEN_REWARD_AMOUNT;
         saveProfile();
@@ -2851,11 +2855,12 @@
     }
 
     function getImageSources(demon) {
+      const customEmbed = resolveEmbedImageUrl(demon.customImage || demon.embedUrl || "");
       const aredlFull = demon.levelId ? `${AREDL_FULL_THUMBS}/${demon.levelId}.webp` : "";
       const ytHq = demon.yt ? `https://i.ytimg.com/vi/${demon.yt}/hqdefault.jpg` : "";
-      const fallback = `https://placehold.co/480x270/0d1222/94a3b8?text=%23${demon.rank}+${encodeURIComponent(demon.name)}`;
-      const primary = aredlFull || ytHq || fallback;
-      const secondary = (aredlFull && ytHq) ? ytHq : fallback;
+      const fallback = EMBED_STREAM_IMAGE_URL;
+      const primary = customEmbed || aredlFull || ytHq || fallback;
+      const secondary = customEmbed ? (aredlFull || ytHq || fallback) : ((aredlFull && ytHq) ? ytHq : fallback);
       return { primary, secondary, fallback };
     }
 
@@ -2865,7 +2870,7 @@
         imgEl.src = secondary;
       } else {
         imgEl.onerror = null;
-        imgEl.src = fallback;
+        imgEl.src = fallback || EMBED_STREAM_IMAGE_URL;
       }
     }
 
@@ -2888,6 +2893,9 @@
             lvl.author ||
             "AREDL Creator";
           const levelId = lvl.level_id || lvl.id || "";
+          const customImage = resolveEmbedImageUrl(
+            lvl.embed_url || lvl.embedUrl || lvl.image_url || lvl.thumbnail_url || ""
+          );
 
           return {
             id: String(levelId || lvl.position),
@@ -2896,7 +2904,8 @@
             name: lvl.name,
             creator,
             yt: ytId,
-            rarity
+            rarity,
+            customImage
           };
         });
 
@@ -3500,7 +3509,6 @@
       refreshTimersUI();
     }, 500);
 
-    // Live auto-sync loop while inside Trader
     setInterval(() => {
       if (!document.hidden && currentSection === "trader" && TRADE_BACKEND_URL) {
         performLiveTraderSync(false);
@@ -3683,7 +3691,6 @@
       openShopItemDetail(item.id);
     }
 
-    /* ================= REAL-TIME TRADER & PARTNER VERIFICATION ================= */
     function normalizeStates(arr, states) {
       return arr.map((_, i) => (states && states[i]) ? states[i] : "pending");
     }
@@ -5029,8 +5036,38 @@
       openModal("inspectModal");
     }
 
-    function openModal(id) { document.getElementById(id).classList.add("open"); }
-    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+    function openModal(id) {
+      document.querySelectorAll(".modal-backdrop.open").forEach(m => {
+        if (m.id !== id) m.classList.remove("open");
+      });
+      const el = document.getElementById(id);
+      if (!el) return;
+      const box = el.querySelector(".modal-box");
+      if (box) box.scrollTop = 0;
+      el.classList.add("open");
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove("open");
+    }
+
+    document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
+      backdrop.addEventListener("click", e => {
+        if (e.target === backdrop) closeModal(backdrop.id);
+      });
+    });
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        document.querySelectorAll(".modal-backdrop.open").forEach(m => m.classList.remove("open"));
+      }
+    });
+
+    document.getElementById("closeInvModalBtn").addEventListener("click", () => closeModal("invModal"));
+    document.getElementById("closeAchModalBtn").addEventListener("click", () => closeModal("achModal"));
+    document.getElementById("topCloseInspectModalBtn").addEventListener("click", () => closeModal("inspectModal"));
+    document.getElementById("closeInspectModalBtn").addEventListener("click", () => closeModal("inspectModal"));
 
     document.getElementById("hudClaimTokensBtn").addEventListener("click", claimPendingTokens);
     document.getElementById("stageClaimTokensBtn").addEventListener("click", claimPendingTokens);
@@ -5042,12 +5079,224 @@
     document.getElementById("pullOrbBtn").addEventListener("click", () => executePull(1, true));
     document.getElementById("syncBtn").addEventListener("click", () => loadAREDL(true));
 
+    document.getElementById("openShopBtn").addEventListener("click", openShopSection);
+    document.getElementById("backFromShopSectionBtn").addEventListener("click", () => showSection("home"));
+    document.getElementById("backToShopListBtn").addEventListener("click", openShopSection);
+
+    document.getElementById("openInvBtn").addEventListener("click", openInvModal);
+    document.getElementById("openTraderBtn").addEventListener("click", openTraderSection);
+    document.getElementById("openAchBtn").addEventListener("click", openAchModal);
+
+    document.getElementById("backFromTraderSectionBtn").addEventListener("click", () => {
+      stopFiveSecCountdown();
+      activeRoomId = null;
+      heartbeatPresence(null);
+      showSection("home");
+    });
+
+    document.getElementById("refreshLiveRoomsBtn").addEventListener("click", () => performLiveTraderSync(true));
+    document.getElementById("lobbyCheckPlayersBtn").addEventListener("click", () => performLiveTraderSync(true));
+    document.getElementById("roomCheckPlayersBtn").addEventListener("click", () => performLiveTraderSync(true));
+    document.getElementById("dismissLiveBannerBtn").addEventListener("click", () => {
+      document.getElementById("livePartnerChangeBanner").classList.remove("show");
+    });
+
+    document.getElementById("saveDisplayNameBtn").addEventListener("click", () => {
+      const raw = document.getElementById("displayNameInput").value;
+      if (containsBadWord(raw)) {
+        showToast("Display name blocked: inappropriate word detected.");
+        return;
+      }
+      const nextName = sanitizeName(raw, "Player");
+      profile.displayName = nextName;
+      saveProfile();
+      syncDisplayNameUI();
+      if (activeRoomId) {
+        persistRoomOffers();
+        renderRoomPlayersBar();
+        renderTradeRoomWorkspace();
+      }
+      heartbeatPresence(activeRoomId);
+      updateAllUI();
+      showToast(`Display name saved: ${nextName}`);
+    });
+
+    document.getElementById("displayNameInput").addEventListener("keydown", e => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        document.getElementById("saveDisplayNameBtn").click();
+      }
+    });
+
+    document.getElementById("newRoomNameInput").addEventListener("input", e => {
+      document.getElementById("roomNameCounter").textContent = `${e.target.value.length}/32`;
+    });
+
+    document.getElementById("createRoomBtn").addEventListener("click", createTradeRoom);
+
+    document.getElementById("backToRoomsBtn").addEventListener("click", () => {
+      stopFiveSecCountdown();
+      activeRoomId = null;
+      document.getElementById("traderRoomView").style.display = "none";
+      document.getElementById("backToRoomsBtn").style.display = "none";
+      document.getElementById("traderLobbyView").style.display = "block";
+      heartbeatPresence(null);
+      renderTraderLobby();
+      performLiveTraderSync(false);
+    });
+
+    document.getElementById("deleteRoomBtn").addEventListener("click", deleteActiveRoom);
+
+    document.getElementById("myOfferOrbsInput").addEventListener("input", e => {
+      if (fiveSecInterval) return;
+      const orbsErr = document.getElementById("myCurrencyError");
+      const rawNum = Math.floor(Number(e.target.value) || 0);
+      if (rawNum < 0) {
+        e.target.value = 0;
+        myOfferOrbs = 0;
+        orbsErr.textContent = "Cannot enter negative Orbs.";
+        e.target.classList.add("invalid-currency");
+      } else if (rawNum > profile.orbs) {
+        myOfferOrbs = profile.orbs;
+        e.target.value = profile.orbs;
+        orbsErr.textContent = `Capped at your ${profile.orbs.toLocaleString()} Orbs balance.`;
+        e.target.classList.add("invalid-currency");
+      } else {
+        myOfferOrbs = rawNum;
+        orbsErr.textContent = "";
+        e.target.classList.remove("invalid-currency");
+      }
+      resetAgreementAndSave();
+      renderTradeRoomWorkspace();
+    });
+
+    document.getElementById("myOfferTokensInput").addEventListener("input", e => {
+      if (fiveSecInterval) return;
+      const tokErr = document.getElementById("myCurrencyError");
+      const rawNum = Math.floor(Number(e.target.value) || 0);
+      if (rawNum < 0) {
+        e.target.value = 0;
+        myOfferTokens = 0;
+        tokErr.textContent = "Cannot enter negative Tokens.";
+        e.target.classList.add("invalid-currency");
+      } else if (rawNum > profile.tokens) {
+        myOfferTokens = profile.tokens;
+        e.target.value = profile.tokens;
+        tokErr.textContent = `Capped at your ${profile.tokens.toLocaleString()} Tokens balance.`;
+        e.target.classList.add("invalid-currency");
+      } else {
+        myOfferTokens = rawNum;
+        tokErr.textContent = "";
+        e.target.classList.remove("invalid-currency");
+      }
+      resetAgreementAndSave();
+      renderTradeRoomWorkspace();
+    });
+
+    document.getElementById("confirmUnfairAcceptBtn").addEventListener("click", () => {
+      unfairConfirmedByUser = true;
+      renderTradeRoomWorkspace();
+      showToast("Unfair warning acknowledged — you can press Yes now.");
+    });
+
+    document.getElementById("markUnfairNoBtn").addEventListener("click", () => {
+      unfairConfirmedByUser = false;
+      myAgreed = false;
+      persistRoomOffers();
+      renderTradeRoomWorkspace();
+      showToast("Marked as unfair — Yes stays off.");
+    });
+
+    document.getElementById("toggleMyYesBtn").addEventListener("click", () => {
+      if (fiveSecInterval) return;
+      if (isTradeUnfairToUser() && !unfairConfirmedByUser) {
+        showToast("Please respond to the unfair trade warning first.");
+        return;
+      }
+      const stockIssues = checkPartnerHasEnoughForOffer();
+      if (stockIssues.length > 0) {
+        showToast("Partner lacks enough demons, Orbs, or Tokens for this offer.");
+        return;
+      }
+      myAgreed = !myAgreed;
+      persistRoomOffers();
+      renderTradeRoomWorkspace();
+      evaluateBothAgreedCountdown();
+    });
+
+    document.getElementById("cancelFiveSecBtn").addEventListener("click", () => cancelFiveSecCountdown(profile.displayName));
+
+    document.getElementById("clearRejectedBtn").addEventListener("click", clearRejectedSlots);
+
+    document.getElementById("clearTradeBtn").addEventListener("click", () => {
+      if (fiveSecInterval) return;
+      mySelectedOffer = [];
+      mySlotStates = [];
+      myOfferOrbs = 0;
+      myOfferTokens = 0;
+      myAgreed = false;
+      unfairConfirmedByUser = false;
+      document.getElementById("myCurrencyError").textContent = "";
+      document.getElementById("myOfferOrbsInput").classList.remove("invalid-currency");
+      document.getElementById("myOfferTokensInput").classList.remove("invalid-currency");
+      persistRoomOffers();
+      renderTradeRoomWorkspace();
+      showToast("Your trade offer cleared.");
+    });
+
+    document.getElementById("soundToggleBtn").addEventListener("click", () => {
+      profile.settings.sfx = !profile.settings.sfx;
+      const btn = document.getElementById("soundToggleBtn");
+      btn.textContent = profile.settings.sfx ? "🔊 SFX: ON" : "🔇 SFX: OFF";
+      btn.classList.toggle("active-toggle", profile.settings.sfx);
+      saveProfile();
+    });
+
+    document.getElementById("viewModeBtn").addEventListener("click", () => {
+      profile.settings.listView = !profile.settings.listView;
+      document.getElementById("viewModeBtn").textContent = profile.settings.listView ? "☰ View: List" : "☷ View: Grid";
+      saveProfile();
+      uiDirty = true;
+      renderDexGrid();
+    });
+
+    document.getElementById("scrollTopDexBtn").addEventListener("click", () => {
+      document.getElementById("dexGrid").scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("filterBar").addEventListener("click", e => {
+      const btn = e.target.closest(".f-pill");
+      if (!btn) return;
+      document.querySelectorAll(".f-pill").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      currentFilter = btn.dataset.filter;
+      uiDirty = true;
+      renderDexGrid();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      searchQuery = e.target.value.trim();
+      uiDirty = true;
+      renderDexGrid();
+    });
+
+    document.getElementById("clearSearchBtn").addEventListener("click", () => {
+      document.getElementById("searchInput").value = "";
+      searchQuery = "";
+      uiDirty = true;
+      renderDexGrid();
+    });
+
     document.getElementById("resetBtn").addEventListener("click", () => {
-      if (!confirm("Reset all your Orbs, Tokens, Demons, and Achievements?")) return;
+      if (isRolling) return;
+      if (!confirm("Reset all summoned demons, Orbs, Tokens, packs, and rooms? (This keeps your initial 5 starter tokens)")) return;
+      stopFiveSecCountdown();
+      activeRoomId = null;
+      sessionSingleUnluckyStreak = 0;
       const now = Date.now();
       profile = {
         displayName: profile.displayName || "Player",
-        tokens: 0,
+        tokens: STARTER_TOKENS,
         pendingClaimTokens: 0,
         tokenCycleElapsedMs: 0,
         tokenBoosterUntil: 0,
@@ -5069,241 +5318,30 @@
         settings: profile.settings
       };
       lastTokenSampleMs = now;
-      sessionSingleUnluckyStreak = 0;
       saveProfile();
       uiDirty = true;
+      document.getElementById("tokenShortageBanner").style.display = "none";
+      document.getElementById("stageArena").innerHTML = `<p style="color: var(--muted); text-align: center;">Progress reset. Ready to summon! <span class="micro-tag">FRESH</span></p>`;
       showSection("home");
       updateAllUI();
-      showToast("Progress reset.");
+      showToast(`Progress reset! (+${STARTER_TOKENS} Starter Tokens)`);
     });
 
-    document.getElementById("soundToggleBtn").addEventListener("click", () => {
-      profile.settings.sfx = !profile.settings.sfx;
-      const btn = document.getElementById("soundToggleBtn");
-      btn.textContent = profile.settings.sfx ? "🔊 SFX: ON" : "🔇 SFX: OFF";
-      btn.classList.toggle("active-toggle", profile.settings.sfx);
-      saveProfile();
-    });
-
-    document.getElementById("viewModeBtn").addEventListener("click", () => {
-      profile.settings.listView = !profile.settings.listView;
-      document.getElementById("viewModeBtn").textContent = profile.settings.listView ? "☰ View: List" : "☷ View: Grid";
-      saveProfile();
-      renderDexGrid();
-    });
-
-    document.getElementById("openShopBtn").addEventListener("click", openShopSection);
-    document.getElementById("backFromShopSectionBtn").addEventListener("click", () => showSection("home"));
-    document.getElementById("backToShopListBtn").addEventListener("click", openShopSection);
-
-    document.getElementById("openInvBtn").addEventListener("click", openInvModal);
-    document.getElementById("openTraderBtn").addEventListener("click", openTraderSection);
-    document.getElementById("backFromTraderSectionBtn").addEventListener("click", () => {
-      stopFiveSecCountdown();
-      activeRoomId = null;
-      heartbeatPresence(null);
-      showSection("home");
-    });
-
-    document.getElementById("refreshLiveRoomsBtn").addEventListener("click", () => performLiveTraderSync(true));
-    document.getElementById("lobbyCheckPlayersBtn").addEventListener("click", () => performLiveTraderSync(true));
-    document.getElementById("roomCheckPlayersBtn").addEventListener("click", () => performLiveTraderSync(true));
-    document.getElementById("dismissLiveBannerBtn").addEventListener("click", () => {
-      document.getElementById("livePartnerChangeBanner").classList.remove("show");
-    });
-
-    document.getElementById("saveDisplayNameBtn").addEventListener("click", () => {
-      const raw = document.getElementById("displayNameInput").value.replace(/\s+/g, " ").trim().slice(0, 24);
-      if (!raw) {
-        showToast("Display name cannot be empty.");
-        return;
-      }
-      if (containsBadWord(raw)) {
-        showToast("Blocked: that display name contains inappropriate language.");
-        document.getElementById("displayNameInput").value = profile.displayName;
-        return;
-      }
-      profile.displayName = raw;
-      saveProfile();
-      uiDirty = true;
-      syncDisplayNameUI();
-      if (activeRoomId) {
-        const idx = profile.tradeRooms.findIndex(r => r.id === activeRoomId);
-        if (idx >= 0 && profile.tradeRooms[idx].hostClientId === LOCAL_CLIENT_ID) {
-          profile.tradeRooms[idx].hostDisplayName = raw;
-        }
-        persistRoomOffers();
-        renderRoomPlayersBar();
-        renderTraderLobby();
-      }
-      heartbeatPresence(activeRoomId);
-      showToast(`Display name saved: ${raw}`);
-    });
-
-    document.getElementById("newRoomNameInput").addEventListener("input", e => {
-      document.getElementById("roomNameCounter").textContent = `${e.target.value.length}/32`;
-    });
-
-    document.getElementById("createRoomBtn").addEventListener("click", createTradeRoom);
-
-    document.getElementById("backToRoomsBtn").addEventListener("click", () => {
-      stopFiveSecCountdown();
-      activeRoomId = null;
-      document.getElementById("traderRoomView").style.display = "none";
-      document.getElementById("backToRoomsBtn").style.display = "none";
-      document.getElementById("traderLobbyView").style.display = "block";
-      heartbeatPresence(null);
-      renderTraderLobby();
-    });
-
-    document.getElementById("deleteRoomBtn").addEventListener("click", deleteActiveRoom);
-
-    document.getElementById("myOfferOrbsInput").addEventListener("input", e => {
-      if (fiveSecInterval) return;
-      const errEl = document.getElementById("myCurrencyError");
-      const rawNum = Math.floor(Number(e.target.value) || 0);
-      if (rawNum < 0) {
-        e.target.value = 0;
-        myOfferOrbs = 0;
-        errEl.textContent = "Cannot enter negative Orbs.";
-        e.target.classList.add("invalid-currency");
-      } else if (rawNum > profile.orbs) {
-        e.target.value = profile.orbs;
-        myOfferOrbs = profile.orbs;
-        errEl.textContent = `Capped at your available Orbs (${profile.orbs.toLocaleString()}).`;
-        e.target.classList.add("invalid-currency");
-      } else {
-        myOfferOrbs = rawNum;
-        errEl.textContent = "";
-        e.target.classList.remove("invalid-currency");
-      }
-      resetAgreementAndSave();
-      renderTradeRoomWorkspace();
-    });
-
-    document.getElementById("myOfferTokensInput").addEventListener("input", e => {
-      if (fiveSecInterval) return;
-      const errEl = document.getElementById("myCurrencyError");
-      const rawNum = Math.floor(Number(e.target.value) || 0);
-      if (rawNum < 0) {
-        e.target.value = 0;
-        myOfferTokens = 0;
-        errEl.textContent = "Cannot enter negative Tokens.";
-        e.target.classList.add("invalid-currency");
-      } else if (rawNum > profile.tokens) {
-        e.target.value = profile.tokens;
-        myOfferTokens = profile.tokens;
-        errEl.textContent = `Capped at your available Tokens (${profile.tokens.toLocaleString()}).`;
-        e.target.classList.add("invalid-currency");
-      } else {
-        myOfferTokens = rawNum;
-        errEl.textContent = "";
-        e.target.classList.remove("invalid-currency");
-      }
-      resetAgreementAndSave();
-      renderTradeRoomWorkspace();
-    });
-
-    document.getElementById("confirmUnfairAcceptBtn").addEventListener("click", () => {
-      unfairConfirmedByUser = true;
-      renderTradeRoomWorkspace();
-      showToast("Unfair trade warning acknowledged. You can press Say Yes now.");
-    });
-
-    document.getElementById("markUnfairNoBtn").addEventListener("click", () => {
-      stopFiveSecCountdown();
-      myAgreed = false;
-      unfairConfirmedByUser = false;
-      persistRoomOffers();
-      renderTradeRoomWorkspace();
-      showToast("Marked as unfair — Say Yes kept off.");
-    });
-
-    document.getElementById("toggleMyYesBtn").addEventListener("click", () => {
-      if (fiveSecInterval) return;
-      if (isTradeUnfairToUser() && !unfairConfirmedByUser) {
-        showToast("Review the unfair trade warning first.");
-        return;
-      }
-      const stockIssues = checkPartnerHasEnoughForOffer();
-      if (stockIssues.length > 0) {
-        showToast("Partner lacks enough demons, Orbs, or Tokens.");
-        return;
-      }
-      myAgreed = !myAgreed;
-      persistRoomOffers();
-      evaluateBothAgreedCountdown();
-    });
-
-    document.getElementById("cancelFiveSecBtn").addEventListener("click", () => cancelFiveSecCountdown(profile.displayName));
-    document.getElementById("clearRejectedBtn").addEventListener("click", clearRejectedSlots);
-
-    document.getElementById("clearTradeBtn").addEventListener("click", () => {
-      if (fiveSecInterval) return;
-      mySelectedOffer = [];
-      mySlotStates = [];
-      myOfferOrbs = 0;
-      myOfferTokens = 0;
-      resetAgreementAndSave();
-      renderTradeRoomWorkspace();
-    });
-
-    document.getElementById("openAchBtn").addEventListener("click", openAchModal);
-    document.getElementById("closeInvModalBtn").addEventListener("click", () => closeModal("invModal"));
-    document.getElementById("closeAchModalBtn").addEventListener("click", () => closeModal("achModal"));
-    document.getElementById("closeInspectModalBtn").addEventListener("click", () => closeModal("inspectModal"));
-    document.getElementById("topCloseInspectModalBtn").addEventListener("click", () => closeModal("inspectModal"));
-
-    document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
-      backdrop.addEventListener("click", e => {
-        if (e.target === backdrop) backdrop.classList.remove("open");
-      });
-    });
-
-    document.addEventListener("keydown", e => {
-      if (e.key === "Escape") {
-        document.querySelectorAll(".modal-backdrop.open").forEach(m => m.classList.remove("open"));
-      }
-    });
-
-    document.getElementById("filterBar").addEventListener("click", e => {
-      const btn = e.target.closest(".f-pill");
-      if (!btn) return;
-      document.querySelectorAll("#filterBar .f-pill").forEach(p => p.classList.remove("active"));
-      btn.classList.add("active");
-      currentFilter = btn.dataset.filter;
-      renderDexGrid();
-    });
-
-    document.getElementById("searchInput").addEventListener("input", e => {
-      searchQuery = e.target.value.trim();
-      renderDexGrid();
-    });
-
-    document.getElementById("clearSearchBtn").addEventListener("click", () => {
-      document.getElementById("searchInput").value = "";
-      searchQuery = "";
-      renderDexGrid();
-    });
-
-    document.getElementById("scrollTopDexBtn").addEventListener("click", () => {
-      document.getElementById("dexGrid").scrollTop = 0;
-    });
+    document.getElementById("soundToggleBtn").textContent = profile.settings.sfx ? "🔊 SFX: ON" : "🔇 SFX: OFF";
+    document.getElementById("soundToggleBtn").classList.toggle("active-toggle", profile.settings.sfx);
+    document.getElementById("viewModeBtn").textContent = profile.settings.listView ? "☰ View: List" : "☷ View: Grid";
 
     hydrateOrbIcons();
-    syncDisplayNameUI();
     tickTokensByTime();
     pruneExpiredRooms();
     updateAllUI();
-    if (starterBonusJustAwarded) {
-      triggerTokenSoftGlow();
-      showToast(`Welcome! You received +${STARTER_TOKENS} starter Summon Tokens!`);
-    } else if ((Number(profile.pendingClaimTokens) || 0) > 0) {
-      triggerTokenSoftGlow();
-      showToast(`You have +${profile.pendingClaimTokens} Tokens ready to claim!`);
-    }
-    heartbeatPresence(null);
     loadAREDL(false);
+
+    if (starterBonusJustAwarded) {
+      starterBonusJustAwarded = false;
+      triggerTokenSoftGlow();
+      showToast(`Welcome! You received +${STARTER_TOKENS} Starter Tokens!`);
+    }
   </script>
 </body>
 </html>
